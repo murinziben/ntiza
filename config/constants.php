@@ -17,7 +17,10 @@ $__host_no_port = strtok($__host, ':');
 if ($__host !== '' &&
     $__host_no_port !== 'localhost' &&
     $__host_no_port !== '127.0.0.1') {
-    define('SITE_URL', 'https://your-domain.com');
+    // Build SITE_URL from whichever live domain is actually being used
+    // (temporary Hostinger URL or murinziben.tech once DNS resolves) —
+    // avoids hardcoding one domain and breaking links on the other.
+    define('SITE_URL', 'https://' . $__host);
 } else {
     define('SITE_URL', getenv('SITE_URL') ?: 'http://localhost/ntiza');
 }

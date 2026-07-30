@@ -7,9 +7,9 @@ Airtel Money), and track every booking from request to completion. Equipment
 owners, agricultural experts, booking agents, and platform admins each get their
 own role-specific dashboard.
 
-- **Live demo:** [PASTE YOUR LIVE URL HERE]
-- **Video walkthrough:** [PASTE YOUR VIDEO LINK HERE]
-- **SRS document:** [PASTE YOUR SRS LINK HERE]
+- **Live demo:** https://darkblue-cormorant-810151.hostingersite.com (custom domain murinziben.tech pending DNS propagation)
+- **Video walkthrough:** [https://youtu.be/CAUvU6U0O_c]
+- **SRS document:** [https://docs.google.com/document/d/1FA8YsGO39DDkt2ovH1cB_KgpKGFg-t-J/edit?usp=sharing&ouid=116242491105007019091&rtpof=true&sd=true]
 
 ---
 
@@ -205,7 +205,7 @@ Xentripay sandbox account instead, sign up at
 
 ## Deployment
 
-This project is deployed at: **[PASTE YOUR LIVE URL HERE]**
+This project is deployed at: **https://darkblue-cormorant-810151.hostingersite.com (custom domain murinziben.tech pending DNS propagation)**
 
 To deploy to your own host:
 1. Upload all files to your host's web root.

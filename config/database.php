@@ -10,11 +10,11 @@ define('IS_LIVE', $__host_no_port !== 'localhost'
 
 // ── Database credentials ─────────────────────────────────────
 if (IS_LIVE) {
-    // ── Live Server — fill in your own hosting credentials ───
+    // ── Live Server (Hostinger) ───────────────────────────────
     define('DB_HOST',    'localhost');
-    define('DB_NAME',    'your_db_name');
-    define('DB_USER',    'your_db_user');
-    define('DB_PASS',    'your_db_password');
+    define('DB_NAME',    'u112009286_ntiza1');
+    define('DB_USER',    'u112009286_ntiza1');
+    define('DB_PASS',    'Murinzi.tech1');
     define('DB_CHARSET', 'utf8mb4');
 } else {
     // ── Local Development (XAMPP or Docker) ──────────────────
