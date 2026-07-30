@@ -7,7 +7,7 @@ Airtel Money), and track every booking from request to completion. Equipment
 owners, agricultural experts, booking agents, and platform admins each get their
 own role-specific dashboard.
 
-- **Live demo:** https://darkblue-cormorant-810151.hostingersite.com (custom domain murinziben.tech pending DNS propagation)
+- **Live demo:** https://murinziben.tech/
 - **Video walkthrough:** [https://youtu.be/CAUvU6U0O_c]
 - **SRS document:** [https://docs.google.com/document/d/1FA8YsGO39DDkt2ovH1cB_KgpKGFg-t-J/edit?usp=sharing&ouid=116242491105007019091&rtpof=true&sd=true]
 
