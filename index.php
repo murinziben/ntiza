@@ -188,18 +188,50 @@ include 'includes/header.php';
                     </div>
                 </div>
                 <div class="hero-video-wrap">
-                    <div class="hero-video-box">
-                        <img src="https://images.unsplash.com/photo-1756157056818-60a81a6245de?w=800&q=80"
-                            alt="Agricultural operations" loading="eager">
-                    </div>
-                    <div class="hero-video-play">
-                        <div class="hero-play-btn"><i class="fas fa-play"></i></div>
+                    <div class="hero-video-box" style="position:relative;">
+                        <video id="heroVideo"
+                            poster="https://images.unsplash.com/photo-1756157056818-60a81a6245de?w=800&q=80"
+                            preload="metadata"
+                            style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;">
+                            <source src="<?php echo ASSETS_URL; ?>/videos/hero-video.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="hero-video-play" id="heroVideoPlayBtn"
+                            style="position:absolute;inset:0;display:flex;
+                            align-items:center;justify-content:center;cursor:pointer;">
+                            <div class="hero-play-btn"><i class="fas fa-play"></i></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+<script>
+(function() {
+    var video   = document.getElementById('heroVideo');
+    var playBtn = document.getElementById('heroVideoPlayBtn');
+    if (!video || !playBtn) return;
+
+    playBtn.addEventListener('click', function() {
+        video.setAttribute('controls', 'controls');
+        video.play();
+        playBtn.style.display = 'none';
+    });
+
+    video.addEventListener('pause', function() {
+        if (video.currentTime > 0 && !video.ended) {
+            playBtn.style.display = 'flex';
+        }
+    });
+
+    video.addEventListener('ended', function() {
+        playBtn.style.display = 'flex';
+        video.removeAttribute('controls');
+    });
+})();
+</script>
 
 <!-- PARTNERS -->
 <section style="background:#fff;padding:36px 0;border-bottom:1px solid #e5e7eb;">
@@ -478,16 +510,16 @@ include 'includes/header.php';
                 <p><?php echo __('how.step2_desc'); ?></p>
             </div>
             <div class="how-step">
-                <div class="how-icon-wrap"><i class="fas fa-tractor"></i></div>
-                <div class="how-number">3</div>
-                <h3><?php echo __('how.step3_title'); ?></h3>
-                <p><?php echo __('how.step3_desc'); ?></p>
-            </div>
-            <div class="how-step">
                 <div class="how-icon-wrap"><i class="fas fa-money-bill-transfer"></i></div>
-                <div class="how-number">4</div>
+                <div class="how-number">3</div>
                 <h3><?php echo __('how.step4_title'); ?></h3>
                 <p><?php echo __('how.step4_desc'); ?></p>
+            </div>
+            <div class="how-step">
+                <div class="how-icon-wrap"><i class="fas fa-tractor"></i></div>
+                <div class="how-number">4</div>
+                <h3><?php echo __('how.step3_title'); ?></h3>
+                <p><?php echo __('how.step3_desc'); ?></p>
             </div>
         </div>
     </div>

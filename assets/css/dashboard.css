@@ -855,7 +855,6 @@ html, body {
 
 /* ── Global mobile grid fix ──────────────────────────────── */
 @media (max-width: 768px) {
-    /* All inline 2 and 3 column grids collapse to 1 column */
     [style*="grid-template-columns:1fr 1fr"],
     [style*="grid-template-columns: 1fr 1fr"],
     [style*="grid-template-columns:1fr 1fr 1fr"],
@@ -867,7 +866,6 @@ html, body {
         grid-template-columns: 1fr !important;
     }
 
-    /* All tables get horizontal scroll */
     .dash-table {
         min-width: 480px;
     }
@@ -878,19 +876,353 @@ html, body {
         -webkit-overflow-scrolling: touch;
     }
 
-    /* Form grids collapse */
     [style*="grid-template-columns:1fr 1fr"][class*="form"],
     .dash-card-body [style*="grid-template-columns"] {
         grid-template-columns: 1fr !important;
     }
 
-    /* Pending request cards stack */
     [style*="display:flex"][style*="justify-content:space-between"] {
         flex-wrap: wrap;
     }
 
-    /* Page header buttons wrap */
     .page-header > div {
         flex-wrap: wrap;
     }
+}
+
+.pay-method-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #f3f4f6;
+}
+
+.pay-method-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 4px;
+}
+
+/* ============================================================
+   Payment Processing Overlay (used on booking_detail.php)
+   ============================================================ */
+
+.pay-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.55);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    padding: 20px;
+}
+
+.pay-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pay-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    padding: 36px 32px 28px;
+    text-align: center;
+    position: relative;
+    transform: translateY(8px);
+    transition: transform 0.25s ease;
+}
+
+.pay-overlay.is-visible .pay-card {
+    transform: translateY(0);
+}
+
+.pay-card-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    border: none;
+    background: #f3f4f6;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.pay-card-close:hover {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.pay-icon-wrap {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    margin: 4px auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pay-icon-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #dcfce7;
+    animation: payPulse 1.8s ease-out infinite;
+}
+
+.pay-icon-ring:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.pay-icon-circle {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #16a34a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 22px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+}
+
+@keyframes payPulse {
+    0%   { transform: scale(0.65); opacity: 0.55; }
+    100% { transform: scale(1.5);  opacity: 0; }
+}
+
+.pay-card.state-success .pay-icon-circle,
+.pay-card.state-success .pay-icon-ring {
+    background: #16a34a;
+    animation: none;
+}
+.pay-card.state-success .pay-icon-ring { opacity: 0; }
+
+.pay-card.state-failed .pay-icon-circle {
+    background: #dc2626;
+}
+.pay-card.state-failed .pay-icon-ring { opacity: 0; animation: none; }
+
+.pay-card.state-timeout .pay-icon-circle {
+    background: #6b7280;
+}
+.pay-card.state-timeout .pay-icon-ring { opacity: 0; animation: none; }
+
+.pay-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.pay-subtitle {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.pay-instruction {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #f0fdf4;
+    border-left: 3px solid #16a34a;
+    border-radius: 4px;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 13px;
+    color: #374151;
+    margin-bottom: 18px;
+}
+
+.pay-instruction i {
+    color: #16a34a;
+    font-size: 15px;
+    margin-top: 1px;
+}
+
+.pay-instruction strong {
+    color: #111827;
+}
+
+.pay-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 20px;
+}
+
+.pay-dots span {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #9ca3af;
+    margin: 0 2px;
+    animation: payDots 1.4s infinite ease-in-out both;
+}
+.pay-dots span:nth-child(1) { animation-delay: -0.32s; }
+.pay-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes payDots {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40%           { transform: scale(1);   opacity: 1;   }
+}
+
+.pay-timer {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: #374151;
+}
+
+.pay-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.pay-actions .btn {
+    min-width: 140px;
+}
+
+.pay-recheck-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: #15803d;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.pay-recheck-link:hover {
+    color: #16a34a;
+}
+
+/* ============================================================
+   Compact "Confirming Payment" content (book_equipment.php)
+   Swaps in place of the payment form while processing.
+   ============================================================ */
+
+.pcm-spinner {
+    width: 56px;
+    height: 56px;
+    margin: 8px auto 18px;
+    border-radius: 50%;
+    border: 4px solid #dcfce7;
+    border-top-color: #16a34a;
+    animation: pcmSpin 0.9s linear infinite;
+}
+
+@keyframes pcmSpin {
+    to { transform: rotate(360deg); }
+}
+
+.pcm-icon-static {
+    width: 56px;
+    height: 56px;
+    margin: 8px auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #ffffff;
+}
+
+.pcm-icon-static.success { background: #16a34a; }
+.pcm-icon-static.failed  { background: #dc2626; }
+
+.pcm-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.pcm-subtitle {
+    font-size: 13.5px;
+    color: #4b5563;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.pcm-ussd-box {
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.pcm-ussd-code {
+    font-size: 26px;
+    font-weight: 700;
+    color: #15803d;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.pcm-ussd-hint {
+    font-size: 12px;
+    color: #4b5563;
+}
+
+.pcm-cancel-link {
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: #dc2626;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 4px;
+}
+.pcm-cancel-link:hover { text-decoration: underline; }
+
+.pcm-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.pcm-error-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: #dc2626;
+    font-size: 13px;
+    text-align: left;
+    margin-bottom: 16px;
 }

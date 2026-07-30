@@ -352,7 +352,7 @@ $page_title = 'Equipment Management';
                         Equipment Management
                     </h1>
                     <p style="font-size:14px;color:#6b7280;">
-                        Manage platform fleet and external partner equipment.
+                        Manage NTIZA's fleet and external partner equipment.
                     </p>
                 </div>
                 <button onclick="toggleAddForm()" id="addBtn" class="btn btn-primary btn-lg">
@@ -369,7 +369,7 @@ $page_title = 'Equipment Management';
                     </div>
                     <div class="stat-card-body">
                         <div class="stat-card-value"><?php echo $total_own; ?></div>
-                        <div class="stat-card-label">Platform Fleet</div>
+                        <div class="stat-card-label">NTIZA Fleet</div>
                     </div>
                 </div>
                 <div class="stat-card">
@@ -426,7 +426,7 @@ $page_title = 'Equipment Management';
                                 <div class="owner-type-btn active" id="btnAdmin"
                                     onclick="selectOwner('admin')">
                                     <i class="fas fa-building" style="font-size:22px;color:var(--green-600);display:block;margin-bottom:8px;"></i>
-                                    <div style="font-size:13px;font-weight:600;color:#111827;">Platform Fleet</div>
+                                    <div style="font-size:13px;font-weight:600;color:#111827;">NTIZA Fleet</div>
                                     <div style="font-size:11px;color:#6b7280;margin-top:3px;">Our own equipment</div>
                                 </div>
                                 <div class="owner-type-btn" id="btnExternal"
@@ -706,7 +706,7 @@ $page_title = 'Equipment Management';
                         <select name="owner_type" class="form-control" style="width:170px;"
                             onchange="this.form.submit()">
                             <option value="">All Equipment</option>
-                            <option value="admin"    <?php echo $owner_filter === 'admin'    ? 'selected' : ''; ?>>Platform Fleet</option>
+                            <option value="admin"    <?php echo $owner_filter === 'admin'    ? 'selected' : ''; ?>>NTIZA Fleet</option>
                             <option value="external" <?php echo $owner_filter === 'external' ? 'selected' : ''; ?>>External Partners</option>
                         </select>
                         <select name="status" class="form-control" style="width:150px;"
@@ -792,7 +792,7 @@ $page_title = 'Equipment Management';
                                         <td>
                                             <?php if ($item['owner_role'] === 'admin'): ?>
                                                 <span class="badge-own">
-                                                    <i class="fas fa-building"></i> Platform
+                                                    <i class="fas fa-building"></i> NTIZA
                                                 </span>
                                             <?php else: ?>
                                                 <span class="badge-external">

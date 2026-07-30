@@ -302,7 +302,7 @@ function email_application_rejected($to_email, $to_name, $applicant_type, $reaso
 // ------------------------------------------------------------
 // THIS WAS THE ROOT CAUSE OF THE ADMIN EMAIL NOT WORKING.
 // Was using PLATFORM_EMAIL (info@ntiza.com - nonexistent).
-// Now correctly uses ADMIN_EMAIL (techadopterltd@gmail.com).
+// Now correctly uses ADMIN_EMAIL (b.niyomurin@alustudent.com).
 // ------------------------------------------------------------
 
 function email_admin_new_application($applicant_name, $applicant_email, $applicant_type) {

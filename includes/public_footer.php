@@ -7,7 +7,7 @@
                     <div class="brand-logo">N</div>
                     <div class="brand-text">
                         <span class="brand-name" style="color:#fff;">NTIZA</span>
-                        <span class="brand-tagline">Digital Agriculture Platform</span>
+                        <p>&copy; <?php echo date('Y'); ?> NTIZA - Powered by Tech Adopter. All rights reserved.</p>
                     </div>
                 </a>
                 <p>Connecting farmers to agricultural equipment and experts across Africa.</p>
@@ -64,7 +64,7 @@
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; <?php echo date('Y'); ?> NTIZA - Powered by NTIZA. All rights reserved.</p>
+            <p>&copy; <?php echo date('Y'); ?> NTIZA - Powered by Tech Adopter. All rights reserved.</p>
             <div class="footer-bottom-links">
                 <a href="#">Privacy Policy</a>
                 <a href="#">Terms of Service</a>

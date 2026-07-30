@@ -5,8 +5,8 @@
 // ------------------------------------------------------------
 define('PLATFORM_NAME',     'NTIZA');
 define('PLATFORM_TAGLINE',  'Powered by NTIZA');
-define('PLATFORM_EMAIL',    'techadopterltd@gmail.com');
-define('PLATFORM_PHONE',    '+250 788 123 456');
+define('PLATFORM_EMAIL',    'b.niyomurin@alustudent.com');
+define('PLATFORM_PHONE',    '+250 780 239 540');
 define('PLATFORM_ADDRESS',  'Kigali, Rwanda');
 
 // ------------------------------------------------------------
@@ -15,7 +15,7 @@ define('PLATFORM_ADDRESS',  'Kigali, Rwanda');
 if (isset($_SERVER['HTTP_HOST']) &&
     $_SERVER['HTTP_HOST'] !== 'localhost' &&
     $_SERVER['HTTP_HOST'] !== '127.0.0.1') {
-    define('SITE_URL', 'https://techadopter.net');
+    define('SITE_URL', 'https://your-domain.com');
 } else {
     define('SITE_URL', 'http://localhost/ntiza');
 }
@@ -55,29 +55,34 @@ define('CURRENCY',              'RWF');
 define('COMMISSION_RATE',       5.00);
 
 // ------------------------------------------------------------
-// Flutterwave Keys
-// Replace with your real keys when ready.
+// Xentripay Payment Gateway
+// Sandbox keys — replace with your own Xentripay sandbox/live
+// keys before final submission or deployment.
 // ------------------------------------------------------------
-define('FLW_PUBLIC_KEY',     'FLWPUBK_TEST-XXXXXXXXXXXXXXXXXXXX-X');
-define('FLW_SECRET_KEY',     'FLWSECK_TEST-XXXXXXXXXXXXXXXXXXXX-X');
-define('FLW_ENCRYPTION_KEY', 'FLWSECK_TEST_XXXXXXXXXXXXXXXXX');
-define('FLW_WEBHOOK_HASH',   'your_webhook_secret_hash_here');
+define('XENTRIPAY_API_KEY', '7ce7b46ad05749c3add23ccb9f180b5e');
+define('XENTRIPAY_WEBHOOK_SECRET', '0c548fa2-7180-4351-8e6c-05703ffb8bd6');
+define('XENTRIPAY_IS_SANDBOX',     true);
+define('XENTRIPAY_BASE_URL',
+    XENTRIPAY_IS_SANDBOX
+        ? 'https://test.xentripay.com'
+        : 'https://xentripay.com'
+);
 
 // ------------------------------------------------------------
 // Email Settings (PHPMailer / SMTP)
 // ------------------------------------------------------------
 define('MAIL_HOST',         'smtp.gmail.com');
 define('MAIL_PORT',         587);
-define('MAIL_USERNAME',     'techadopterltd@gmail.com');
+define('MAIL_USERNAME',     'b.niyomurin@alustudent.com');
 define('MAIL_PASSWORD',     'djvm dmht xxnb vyrk');
-define('MAIL_FROM_EMAIL',   'techadopterltd@gmail.com');
+define('MAIL_FROM_EMAIL',   'b.niyomurin@alustudent.com');
 define('MAIL_FROM_NAME',    PLATFORM_NAME);
 
 // ------------------------------------------------------------
 // Admin Notification Email
 // All admin alerts go to this address.
 // ------------------------------------------------------------
-define('ADMIN_EMAIL',       'techadopterltd@gmail.com');
+define('ADMIN_EMAIL',       'b.niyomurin@alustudent.com');
 
 // ------------------------------------------------------------
 // Email Debug Mode

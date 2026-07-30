@@ -124,6 +124,11 @@ $page_title = 'Booking ' . $booking['booking_ref'];
                     <span class="status-badge status-<?php echo $booking['status']; ?>" style="font-size:13px;padding:6px 14px;">
                         <?php echo ucfirst(str_replace('_', ' ', $booking['status'])); ?>
                     </span>
+                    <?php if (($booking['payment_status'] ?? null) === 'pending'): ?>
+                        <span id="paymentPendingBadge" class="status-badge" style="font-size:13px;padding:6px 14px;background:var(--gray-100);color:var(--gray-700);cursor:pointer;" onclick="document.getElementById('payOverlay').classList.add('is-visible')">
+                            <i class="fas fa-circle-notch fa-spin"></i> Payment Pending &mdash; View Status
+                        </span>
+                    <?php endif; ?>
                     <?php if ($booking['status'] === 'pending'): ?>
                         <form method="POST">
                             <?php echo csrf_input_field(); ?>
@@ -291,6 +296,84 @@ $page_title = 'Booking ' . $booking['booking_ref'];
     </div>
 </div>
 
+<?php if (($booking['payment_status'] ?? null) === 'pending'): ?>
+<!-- Payment Processing Overlay -->
+<div class="pay-overlay is-visible" id="payOverlay">
+    <div class="pay-card state-waiting" id="payCard">
+        <button type="button" class="pay-card-close" id="payOverlayClose" title="Hide (payment will keep processing in the background)">
+            <i class="fas fa-xmark"></i>
+        </button>
+
+        <!-- Waiting state -->
+        <div class="pay-state pay-state-waiting">
+            <div class="pay-icon-wrap">
+                <div class="pay-icon-ring"></div>
+                <div class="pay-icon-ring"></div>
+                <div class="pay-icon-circle"><i class="fas fa-mobile-screen-button"></i></div>
+            </div>
+            <div class="pay-title">Confirming Your Payment</div>
+            <div class="pay-subtitle">We sent a mobile money request to your phone for booking <strong><?php echo htmlspecialchars($booking['booking_ref'], ENT_QUOTES, 'UTF-8'); ?></strong>.</div>
+            <div class="pay-instruction">
+                <i class="fas fa-circle-info"></i>
+                <span>If you did not see the prompt, dial <strong>*182*7*1#</strong> on your phone to check your pending transactions and approve the payment.</span>
+            </div>
+            <div class="pay-status-row">
+                <span class="pay-dots"><span></span><span></span><span></span></span>
+                <span>Waiting for approval</span>
+                <span class="pay-timer" id="payTimer">00:00</span>
+            </div>
+            <span class="pay-recheck-link" id="payRecheckLink">Check status now</span>
+        </div>
+
+        <!-- Success state -->
+        <div class="pay-state pay-state-success" style="display:none;">
+            <div class="pay-icon-wrap">
+                <div class="pay-icon-ring"></div>
+                <div class="pay-icon-circle"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="pay-title">Payment Confirmed</div>
+            <div class="pay-subtitle">Your payment for booking <strong><?php echo htmlspecialchars($booking['booking_ref'], ENT_QUOTES, 'UTF-8'); ?></strong> was received. This booking is now active.</div>
+            <div class="pay-actions">
+                <button type="button" class="btn btn-primary" id="paySuccessContinue">
+                    <i class="fas fa-arrow-right"></i> View Booking
+                </button>
+            </div>
+        </div>
+
+        <!-- Failed state -->
+        <div class="pay-state pay-state-failed" style="display:none;">
+            <div class="pay-icon-wrap">
+                <div class="pay-icon-circle"><i class="fas fa-xmark"></i></div>
+            </div>
+            <div class="pay-title">Payment Could Not Be Completed</div>
+            <div class="pay-subtitle">Your mobile money payment was not approved or was declined. No funds were deducted.</div>
+            <div class="pay-actions">
+                <a href="<?php echo SITE_URL; ?>/farmer/my_bookings.php" class="btn btn-outline">
+                    <i class="fas fa-arrow-left"></i> My Bookings
+                </a>
+            </div>
+        </div>
+
+        <!-- Timeout state -->
+        <div class="pay-state pay-state-timeout" style="display:none;">
+            <div class="pay-icon-wrap">
+                <div class="pay-icon-circle"><i class="fas fa-clock"></i></div>
+            </div>
+            <div class="pay-title">Still Processing</div>
+            <div class="pay-subtitle">This is taking longer than expected. If you approved the payment on your phone, refresh this page in a moment to see the update.</div>
+            <div class="pay-actions">
+                <button type="button" class="btn btn-primary" onclick="window.location.reload()">
+                    <i class="fas fa-rotate-right"></i> Refresh Page
+                </button>
+                <button type="button" class="btn btn-outline" id="payTimeoutClose">
+                    <i class="fas fa-xmark"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<?php endif; ?>
+
 <script>
 document.querySelectorAll('#starRating label').forEach(function(label) {
     label.addEventListener('click', function() {
@@ -314,6 +397,101 @@ document.getElementById('starRating').addEventListener('mouseleave', function() 
         l.style.color = i < val ? '#eab308' : '#d1d5db';
     });
 });
+
+<?php if (($booking['payment_status'] ?? null) === 'pending'): ?>
+(function() {
+    var bookingId    = <?php echo (int) $booking['id']; ?>;
+    var pollInterval = 5000;
+    var maxAttempts  = 24; // ~2 minutes
+    var attempts     = 0;
+    var secondsElapsed = 0;
+    var pollTimer, clockTimer;
+
+    var overlay  = document.getElementById('payOverlay');
+    var card     = document.getElementById('payCard');
+    var timerEl  = document.getElementById('payTimer');
+
+    function showState(state) {
+        card.className = 'pay-card state-' + state;
+        document.querySelectorAll('.pay-state').forEach(function(el) { el.style.display = 'none'; });
+        var target = document.querySelector('.pay-state-' + state);
+        if (target) target.style.display = 'block';
+    }
+
+    function formatTime(totalSeconds) {
+        var m = Math.floor(totalSeconds / 60);
+        var s = totalSeconds % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function startClock() {
+        clockTimer = setInterval(function() {
+            secondsElapsed++;
+            if (timerEl) timerEl.textContent = formatTime(secondsElapsed);
+        }, 1000);
+    }
+
+    function stopTimers() {
+        clearInterval(clockTimer);
+        clearTimeout(pollTimer);
+    }
+
+    function checkPayment(manual) {
+        attempts++;
+        fetch('<?php echo SITE_URL; ?>/farmer/ajax_check_payment.php?booking_id=' + bookingId)
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                if (data.status === 'paid') {
+                    stopTimers();
+                    showState('success');
+                    return;
+                }
+                if (data.status === 'failed') {
+                    stopTimers();
+                    showState('failed');
+                    return;
+                }
+                if (attempts < maxAttempts) {
+                    pollTimer = setTimeout(checkPayment, pollInterval);
+                } else {
+                    stopTimers();
+                    showState('timeout');
+                }
+            })
+            .catch(function() {
+                if (attempts < maxAttempts) {
+                    pollTimer = setTimeout(checkPayment, pollInterval);
+                }
+            });
+    }
+
+    document.getElementById('payOverlayClose').addEventListener('click', function() {
+        overlay.classList.remove('is-visible');
+    });
+
+    document.getElementById('payRecheckLink').addEventListener('click', function() {
+        this.textContent = 'Checking...';
+        var self = this;
+        clearTimeout(pollTimer);
+        checkPayment(true);
+        setTimeout(function() { self.textContent = 'Check status now'; }, 1500);
+    });
+
+    document.getElementById('paySuccessContinue').addEventListener('click', function() {
+        window.location.reload();
+    });
+
+    var timeoutCloseBtn = document.getElementById('payTimeoutClose');
+    if (timeoutCloseBtn) {
+        timeoutCloseBtn.addEventListener('click', function() {
+            overlay.classList.remove('is-visible');
+        });
+    }
+
+    startClock();
+    pollTimer = setTimeout(checkPayment, pollInterval);
+})();
+<?php endif; ?>
 </script>
 
 <?php include 'includes/dashboard_footer.php'; ?>

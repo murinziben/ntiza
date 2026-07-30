@@ -11,6 +11,7 @@ require_once dirname(__DIR__) . '/config/constants.php';
 require_once dirname(__DIR__) . '/config/database.php';
 require_once dirname(__DIR__) . '/functions/helpers.php';
 require_once ROOT_PATH . '/functions/lang.php';
+require_once ROOT_PATH . '/functions/payment.php';
 lang_init();
 require_once dirname(__DIR__) . '/functions/auth_functions.php';
 require_once dirname(__DIR__) . '/functions/send_email.php';

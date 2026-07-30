@@ -6,11 +6,11 @@ define('IS_LIVE', $_SERVER['HTTP_HOST'] !== 'localhost'
 
 // ── Database credentials ─────────────────────────────────────
 if (IS_LIVE) {
-    // ── Hostinger Live Server ────────────────────────────────
+    // ── Live Server — fill in your own hosting credentials ───
     define('DB_HOST',    'localhost');
-    define('DB_NAME',    'u112009286_Ntiza_bd');
-    define('DB_USER',    'u112009286_techadopter');
-    define('DB_PASS',    'Techadopter@32');
+    define('DB_NAME',    'your_db_name');
+    define('DB_USER',    'your_db_user');
+    define('DB_PASS',    'your_db_password');
     define('DB_CHARSET', 'utf8mb4');
 } else {
     // ── Local Development (XAMPP) ────────────────────────────

@@ -1,0 +1,48 @@
+Options -Indexes
+ServerSignature Off
+
+# ── Force HTTPS on live server only ──────────────────────
+RewriteEngine On
+RewriteCond %{HTTP_HOST} !^localhost [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ── Protect sensitive directories ─────────────────────────
+RewriteRule ^config/.*$    - [F,L]
+RewriteRule ^functions/.*$ - [F,L]
+RewriteRule ^includes/.*$  - [F,L]
+RewriteRule ^vendor/.*$    - [F,L]
+RewriteRule ^languages/.*$ - [F,L]
+RewriteRule ^database/.*$  - [F,L]
+
+# ── Protect sensitive file types ──────────────────────────
+<FilesMatch "\.(sql|log|env|md|json|lock|gitignore)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# ── PHP settings ──────────────────────────────────────────
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 10M
+    php_value max_execution_time 60
+    php_value memory_limit 256M
+</IfModule>
+
+# ── Gzip compression ──────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/javascript
+</IfModule>
+
+# ── Browser caching ───────────────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png  "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType text/css   "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+</IfModule>

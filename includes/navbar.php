@@ -63,7 +63,6 @@ function flag_img(string $code): string {
         </ul>
 
         <div class="navbar-actions">
-
             <!-- Language Switcher -->
             <div class="lang-switcher" id="langSwitcher">
                 <button class="lang-btn" onclick="toggleLangDropdown(event)">
