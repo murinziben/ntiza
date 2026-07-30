@@ -12,12 +12,14 @@ define('PLATFORM_ADDRESS',  'Kigali, Rwanda');
 // ------------------------------------------------------------
 // URLs — auto switches between local and live
 // ------------------------------------------------------------
-if (isset($_SERVER['HTTP_HOST']) &&
-    $_SERVER['HTTP_HOST'] !== 'localhost' &&
-    $_SERVER['HTTP_HOST'] !== '127.0.0.1') {
+$__host = $_SERVER['HTTP_HOST'] ?? '';
+$__host_no_port = strtok($__host, ':');
+if ($__host !== '' &&
+    $__host_no_port !== 'localhost' &&
+    $__host_no_port !== '127.0.0.1') {
     define('SITE_URL', 'https://your-domain.com');
 } else {
-    define('SITE_URL', 'http://localhost/ntiza');
+    define('SITE_URL', getenv('SITE_URL') ?: 'http://localhost/ntiza');
 }
 define('ASSETS_URL',  SITE_URL . '/assets');
 define('UPLOADS_URL', SITE_URL . '/uploads');

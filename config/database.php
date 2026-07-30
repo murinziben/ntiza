@@ -1,8 +1,12 @@
 <?php
 
 // ── Environment detection ────────────────────────────────────
-define('IS_LIVE', $_SERVER['HTTP_HOST'] !== 'localhost'
-    && $_SERVER['HTTP_HOST'] !== '127.0.0.1');
+// Strip the port (e.g. "localhost:8080" -> "localhost") before comparing,
+// so local Docker ports don't get mistaken for a live server.
+$__host = $_SERVER['HTTP_HOST'] ?? '';
+$__host_no_port = strtok($__host, ':');
+define('IS_LIVE', $__host_no_port !== 'localhost'
+    && $__host_no_port !== '127.0.0.1');
 
 // ── Database credentials ─────────────────────────────────────
 if (IS_LIVE) {
@@ -13,11 +17,12 @@ if (IS_LIVE) {
     define('DB_PASS',    'your_db_password');
     define('DB_CHARSET', 'utf8mb4');
 } else {
-    // ── Local Development (XAMPP) ────────────────────────────
-    define('DB_HOST',    'localhost');
-    define('DB_NAME',    'ntiza_db');
-    define('DB_USER',    'root');
-    define('DB_PASS',    '');
+    // ── Local Development (XAMPP or Docker) ──────────────────
+    // Falls back to XAMPP defaults if no env vars are set (e.g. via docker-compose)
+    define('DB_HOST',    getenv('DB_HOST') ?: 'localhost');
+    define('DB_NAME',    getenv('DB_NAME') ?: 'ntiza_db');
+    define('DB_USER',    getenv('DB_USER') ?: 'root');
+    define('DB_PASS',    getenv('DB_PASS') ?: '');
     define('DB_CHARSET', 'utf8mb4');
 }
 
